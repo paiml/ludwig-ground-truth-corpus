@@ -1,0 +1,26 @@
+{
+  "version": "1.4.0",
+  "built_at": "2026-02-28T19:29:52.921881553+00:00",
+  "project_root": "/home/noah/src/ludwig-ground-truth-corpus",
+  "function_count": 49,
+  "file_count": 12,
+  "languages": [
+    "Python"
+  ],
+  "avg_tdg_score": 0.12571423,
+  "file_checksums": {
+    "data-preprocessing/scripts/test_missing_values.py": "e6dbf138fa15b115f506a6cbcd2ee10953a33b3c32a007fdad1b819224c67a6a",
+    "ecd-architecture/scripts/test_combiner_parity.py": "cc66f912539790062a6ab277103ad596e70d823c36d780393e7028ccd4ba49c6",
+    "llm-fine-tuning/scripts/test_quantization_properties.py": "0f4ee5b55c29cf508fad19b16a2a75bc37a98f6a0ae9ce883728c2cda01eb347",
+    "data-preprocessing/scripts/test_preprocessing.py": "f296bd9235e6127853c13f099fbe45638c8eb6fa2127cd404c09903d995fe2b9",
+    "config-validation/scripts/test_config_validation.py": "01753090cbc914e5f0d558e81f1488897d29d6ca4eafed82ccfe539d83a64251",
+    "run_all_tests.py": "e9883e8983d4b404d8b0f5628df861be978009441359cfbc358768dd25853033",
+    "serving-fidelity/scripts/test_export_parity.py": "e1976b99f2a4c7c15f9fd600e82bf7b317c4cb2f6ff9dc510f4732c9ddf6936c",
+    "feature-encoding/scripts/test_encoder_shapes.py": "9993dc7e6fe73e32a4922cee000f18015b751293aa4bbbc93a9ea4a32b725a2a",
+    "ecd-architecture/scripts/test_ecd_pipeline.py": "92d7c49092329649487ff636055f144039372fd7abdf0ce98febb597d2fdd0b1",
+    "training-determinism/scripts/test_training_determinism.py": "8c7d6b2e31e4b5b56f9e175f3c048ef07d0f482d47cd4c331fdcf9fa3c38b001",
+    "llm-fine-tuning/scripts/test_lora_properties.py": "c606f8d1264b65f10509e5dc8db84a490d6de52f12074fda0b2059db8bb94c63",
+    "serving-fidelity/scripts/test_serving_fidelity.py": "f622b751e09abbd12d5dfbfd2da715507062a0331868a8dfdeddc5bda61cbe9b"
+  },
+  "last_incremental_changes": 0
+}
