@@ -19,20 +19,12 @@ References:
 
 import sys
 from collections import Counter
-from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 
-
-@dataclass
-class TestResult:
-    """Result of a single test case."""
-
-    name: str
-    passed: bool
-    message: str
-    details: dict = field(default_factory=dict)
-
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+from test_harness import TestResult
 
 # =============================================================================
 # Reference Missing Value Implementations

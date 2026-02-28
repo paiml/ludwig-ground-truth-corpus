@@ -1,8 +1,15 @@
 # Ludwig Ground Truth Corpus
 
-![Popperian Falsification](https://img.shields.io/badge/Popperian-Falsification-red?style=for-the-badge)
-![Tests](https://img.shields.io/badge/Tests-~280-blue?style=for-the-badge)
-![Domains](https://img.shields.io/badge/Domains-7-blue?style=for-the-badge)
+<p align="center">
+  <img src="docs/hero.svg" alt="Ludwig Ground Truth Corpus — Popperian Falsification Tests" width="800"/>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Popperian-Falsification-red?style=for-the-badge" alt="Popperian Falsification"/>
+  <img src="https://img.shields.io/badge/Tests-207-blue?style=for-the-badge" alt="Tests: 207"/>
+  <img src="https://img.shields.io/badge/Domains-7-blue?style=for-the-badge" alt="Domains: 7"/>
+  <img src="https://img.shields.io/badge/Ludwig_Imports-0-green?style=for-the-badge" alt="Ludwig Imports: 0"/>
+</p>
 
 **Cross-implementation validation corpus for Ludwig declarative deep learning**
 
@@ -15,7 +22,7 @@
 | **Methodology** | Popperian Falsification |
 | **Analysis Date** | 2026-02-28 |
 | **Framework** | Ludwig (Linux Foundation AI & Data) |
-| **Test Coverage** | ~280 falsification tests across 7 domains |
+| **Test Coverage** | 207 falsification tests across 7 domains |
 
 ---
 
@@ -88,40 +95,58 @@ ludwig-ground-truth-corpus/
 
 | Domain | Tests | Purpose |
 |--------|-------|---------|
-| config-validation | ~50 | Invalid configs rejected; valid accepted; schema roundtrip |
-| feature-encoding | ~45 | Encoder output shapes for 13 types; dtype consistency |
-| data-preprocessing | ~45 | zscore/minmax; missing values; tokenization; idempotency |
+| config-validation | 45 | Invalid configs rejected; valid accepted; schema roundtrip |
+| feature-encoding | 31 | Encoder output shapes for 13 types; dtype consistency |
+| data-preprocessing | 32 | zscore/minmax; missing values; tokenization; idempotency |
 
 ### Tier 2: Pipeline Integrity
 
 | Domain | Tests | Purpose |
 |--------|-------|---------|
-| ecd-architecture | ~40 | Combiner output shapes; decoder-target match |
-| training-determinism | ~40 | Same seed = same weights; loss decreases; checkpoint parity |
-| serving-fidelity | ~30 | predict() == eval(); export parity; batch consistency |
+| ecd-architecture | 32 | Combiner output shapes; decoder-target match |
+| training-determinism | 23 | Same seed = same weights; loss decreases; checkpoint parity |
+| serving-fidelity | 18 | predict() == eval(); export parity; batch consistency |
 
 ### Tier 3: Advanced Features
 
 | Domain | Tests | Purpose |
 |--------|-------|---------|
-| llm-fine-tuning | ~30 | LoRA rank reduces params; adapter shapes; QLoRA properties |
+| llm-fine-tuning | 26 | LoRA rank reduces params; adapter shapes; QLoRA properties |
 
 ---
 
-## Quick Start
+## Installation
 
 ```bash
-# Run all tests
+# Clone the repository
+git clone https://github.com/noahgift/ludwig-ground-truth-corpus.git
+cd ludwig-ground-truth-corpus
+
+# Install uv (if not already installed)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# No virtual environment needed — scripts use PEP 723 inline metadata
+# Dependencies are resolved automatically by uv run
+```
+
+## Usage
+
+```bash
+# Run all 207 tests across 7 domains
 uv run run_all_tests.py
 
 # Run single domain
 uv run config-validation/scripts/test_config_validation.py
 
+# Run by tier
+make test-fast   # Tier 1 only (config, encoding, preprocessing)
+make test        # All domains
+
 # Quality gates
 make lint        # ruff + bashrs make lint
 make typecheck   # ty check
-make test        # all domains
 make comply      # pmat comply + bashrs
+make tier4       # Full CI pipeline (lint + typecheck + test + comply)
 ```
 
 ---
@@ -158,6 +183,20 @@ make comply      # pmat comply + bashrs
 - IEEE 754-2019: Floating-Point Arithmetic
 
 ---
+
+## Contributing
+
+1. Fork and clone the repository
+2. Create tests following the PEP 723 inline metadata pattern
+3. Ensure tests are self-contained — no Ludwig imports in test scripts
+4. Run quality gates before submitting: `make tier4`
+5. Submit a pull request with a description of the falsification claims tested
+
+All test scripts must:
+- Use `uv run --script` with inline dependency declarations
+- Validate mathematical/logical properties independently
+- Document IEEE 754 tolerances for floating-point comparisons
+- Include a summary line: `=== Summary: X/Y tests passed ===`
 
 ## License
 

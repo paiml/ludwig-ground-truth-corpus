@@ -1,0 +1,13 @@
+# PMAT Quality Gate Configuration
+# Ludwig Ground Truth Corpus — Python test corpus (no Cargo.toml)
+
+[gates]
+# Disable Rust-specific checks (this is a Python project)
+run_clippy = false
+clippy_strict = false
+run_tests = false
+test_timeout = 300
+check_coverage = false
+min_coverage = 95.0
+check_complexity = true
+max_complexity = 25

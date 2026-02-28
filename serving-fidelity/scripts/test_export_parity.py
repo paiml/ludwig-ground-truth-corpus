@@ -20,20 +20,12 @@ References:
 import json
 import sys
 import tempfile
-from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 
-
-@dataclass
-class TestResult:
-    """Result of a single test case."""
-
-    name: str
-    passed: bool
-    message: str
-    details: dict = field(default_factory=dict)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+from test_harness import TestResult, run_suites
 
 
 def softmax(x: np.ndarray) -> np.ndarray:
@@ -236,30 +228,12 @@ def test_input_validation() -> list[TestResult]:
 
 
 def main():
-    print("=== Export Parity Falsification Tests ===\n")
-
-    all_results = []
-
+    """Run all test suites."""
     suites = [
         ("Export Parity", test_export_parity),
         ("Input Validation", test_input_validation),
     ]
-
-    for suite_name, suite_fn in suites:
-        print(f"{suite_name}:")
-        results = suite_fn()
-        for r in results:
-            icon = "PASS" if r.passed else "FAIL"
-            print(f"  [{icon}] {r.name}: {r.message}")
-        all_results.extend(results)
-        print()
-
-    passed = sum(1 for r in all_results if r.passed)
-    total = len(all_results)
-    print(f"=== Summary: {passed}/{total} tests passed ===")
-
-    if passed < total:
-        sys.exit(1)
+    run_suites("Export Parity Falsification Tests", suites)
 
 
 if __name__ == "__main__":

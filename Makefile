@@ -91,7 +91,7 @@ test-llm-fine-tuning:
 # =============================================================================
 
 comply:
-	pmat comply check .
+	python3 scripts/check_quality_gate.py
 	bashrs make lint Makefile
 
 # =============================================================================
