@@ -119,7 +119,7 @@ ludwig-ground-truth-corpus/
 
 ```bash
 # Clone the repository
-git clone https://github.com/noahgift/ludwig-ground-truth-corpus.git
+git clone https://github.com/paiml/ludwig-ground-truth-corpus.git
 cd ludwig-ground-truth-corpus
 
 # Install uv (if not already installed)
